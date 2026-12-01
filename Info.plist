@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDisplayName</key>
+	<string>DurakAlarm</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>NSAlarmKitUsageDescription</key>
+	<string>Seçtiğiniz durağa ulaştığınızda sistem alarmı ile sizi uyandırabilmek için Alarm erişimine ihtiyaç duyulur.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Haritada konumunuzu görmek ve seçtiğiniz durağa (ör. metro veya otobüs durağına) ne kadar mesafe kaldığını hesaplayarak alarmı çalmak için konum erişimi kullanılır. Konum veriniz cihazınızdan dışarı gönderilmez.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>Toplu taşımada uyurken veya ekran kilitliyken seçtiğiniz durağa yaklaştığınızda alarmın zamanında çalabilmesi için arka planda konum erişimi kullanılır. Konum veriniz yalnızca cihazınızda işlenir.</string>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>location</string>
+		<string>audio</string>
+	</array>
+</dict>
+</plist>

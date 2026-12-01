@@ -1,0 +1,113 @@
+{
+  "identifier" : "D1A940E0-2026-4A91-9A01-DURAKALARM01",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "799.99",
+      "familyShareable" : false,
+      "internalID" : "65000003",
+      "localizations" : [
+        {
+          "description" : "Tüm DurakAlarm Pro özelliklerine tek seferlik ödeme ile ömür boyu erişim.",
+          "displayName" : "Ömür Boyu Pro",
+          "locale" : "tr"
+        }
+      ],
+      "productID" : "com.durakalarm.pro.lifetime",
+      "referenceName" : "DurakAlarm Ömür Boyu Pro",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_failTransactionsEnabled" : false,
+    "_locale" : "tr",
+    "_storefront" : "TUR",
+    "_timeRate" : 0
+  },
+  "subscriptionGroups" : [
+    {
+      "id" : "21500001",
+      "localizations" : [
+        {
+          "description" : "Sınırsız konum alarmı, sınırsız favori durak ve çift çember ön uyarı.",
+          "displayName" : "DurakAlarm Pro",
+          "locale" : "tr"
+        }
+      ],
+      "name" : "DurakAlarm Pro",
+      "subscriptions" : [
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "349.99",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "65000001",
+          "introductoryOffer" : {
+            "internalID" : "A1000001",
+            "paymentMode" : "free",
+            "subscriptionPeriod" : "P1W"
+          },
+          "localizations" : [
+            {
+              "description" : "Sınırsız konum alarmı, favori durak ve çift çember ön uyarı (Yıllık).",
+              "displayName" : "Yıllık Pro",
+              "locale" : "tr"
+            }
+          ],
+          "productID" : "com.durakalarm.pro.yearly",
+          "recurringSubscriptionPeriod" : "P1Y",
+          "referenceName" : "DurakAlarm Yıllık Pro",
+          "subscriptionGroupID" : "21500001",
+          "type" : "RecurringSubscription"
+        },
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+            {
+              "eligibility" : [
+                "new",
+                "existing",
+                "expired"
+              ],
+              "internalID" : "C1000001",
+              "isStackable" : true,
+              "numberOfPeriods" : 1,
+              "paymentMode" : "free",
+              "referenceName" : "ARKADAS1AY",
+              "subscriptionPeriod" : "P1M"
+            }
+          ],
+          "displayPrice" : "49.99",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "65000002",
+          "localizations" : [
+            {
+              "description" : "Sınırsız konum alarmı, favori durak ve çift çember ön uyarı (Aylık).",
+              "displayName" : "Aylık Pro",
+              "locale" : "tr"
+            }
+          ],
+          "productID" : "com.durakalarm.pro.monthly",
+          "recurringSubscriptionPeriod" : "P1M",
+          "referenceName" : "DurakAlarm Aylık Pro",
+          "subscriptionGroupID" : "21500001",
+          "type" : "RecurringSubscription"
+        }
+      ]
+    }
+  ],
+  "version" : {
+    "major" : 3,
+    "minor" : 0
+  }
+}
