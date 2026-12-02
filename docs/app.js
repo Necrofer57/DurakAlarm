@@ -59,9 +59,9 @@
   // Language Switcher (sets cookie for Vercel edge geo-routing override and navigates to clean URL)
   function cleanTargetPath() {
     let path = window.location.pathname || "/";
-    if (path === "/tr" || path === "/tr/") {
+    if (path === "/tr" || path === "/tr/" || path === "/en" || path === "/en/") {
       path = "/";
-    } else if (path.startsWith("/tr/")) {
+    } else if (path.startsWith("/tr/") || path.startsWith("/en/")) {
       path = path.slice(3) || "/";
     }
     if (path.endsWith("/index.html")) {
@@ -72,7 +72,7 @@
     if (path === "/404") {
       path = "/";
     }
-    return path + (window.location.hash || "");
+    return path;
   }
 
   document.querySelectorAll("[data-lang-switch]").forEach((btn) => {
@@ -81,7 +81,12 @@
       if (targetLang !== "tr" && targetLang !== "en") return;
       e.preventDefault();
       document.cookie = `durakalarm_lang=${targetLang}; path=/; max-age=31536000; SameSite=Lax`;
-      window.location.assign(cleanTargetPath());
+      const target = cleanTargetPath();
+      if (target === window.location.pathname && !window.location.search && !window.location.hash) {
+        window.location.reload();
+      } else {
+        window.location.assign(target);
+      }
     });
   });
 

@@ -14,14 +14,18 @@
       "missing": [
         { "type": "cookie", "key": "durakalarm_lang", "value": "en" }
       ],
-      "destination": "/tr/index.html"
+      "destination": "/tr"
     },
     {
       "source": "/",
       "has": [
         { "type": "cookie", "key": "durakalarm_lang", "value": "tr" }
       ],
-      "destination": "/tr/index.html"
+      "destination": "/tr"
+    },
+    {
+      "source": "/",
+      "destination": "/en"
     },
     {
       "source": "/privacy",
@@ -31,14 +35,18 @@
       "missing": [
         { "type": "cookie", "key": "durakalarm_lang", "value": "en" }
       ],
-      "destination": "/tr/privacy.html"
+      "destination": "/tr/privacy"
     },
     {
       "source": "/privacy",
       "has": [
         { "type": "cookie", "key": "durakalarm_lang", "value": "tr" }
       ],
-      "destination": "/tr/privacy.html"
+      "destination": "/tr/privacy"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/en/privacy"
     },
     {
       "source": "/support",
@@ -48,14 +56,18 @@
       "missing": [
         { "type": "cookie", "key": "durakalarm_lang", "value": "en" }
       ],
-      "destination": "/tr/support.html"
+      "destination": "/tr/support"
     },
     {
       "source": "/support",
       "has": [
         { "type": "cookie", "key": "durakalarm_lang", "value": "tr" }
       ],
-      "destination": "/tr/support.html"
+      "destination": "/tr/support"
+    },
+    {
+      "source": "/support",
+      "destination": "/en/support"
     },
     {
       "source": "/terms",
@@ -65,14 +77,18 @@
       "missing": [
         { "type": "cookie", "key": "durakalarm_lang", "value": "en" }
       ],
-      "destination": "/tr/terms.html"
+      "destination": "/tr/terms"
     },
     {
       "source": "/terms",
       "has": [
         { "type": "cookie", "key": "durakalarm_lang", "value": "tr" }
       ],
-      "destination": "/tr/terms.html"
+      "destination": "/tr/terms"
+    },
+    {
+      "source": "/terms",
+      "destination": "/en/terms"
     }
   ],
   "headers": [
@@ -88,28 +104,14 @@
     {
       "source": "/",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" },
+        { "key": "Cache-Control", "value": "private, no-store, must-revalidate" },
         { "key": "Vary", "value": "x-vercel-ip-country, Cookie" }
       ]
     },
     {
       "source": "/(privacy|support|terms)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" },
-        { "key": "Vary", "value": "x-vercel-ip-country, Cookie" }
-      ]
-    },
-    {
-      "source": "/tr",
-      "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" },
-        { "key": "Vary", "value": "x-vercel-ip-country, Cookie" }
-      ]
-    },
-    {
-      "source": "/tr/(.*)",
-      "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" },
+        { "key": "Cache-Control", "value": "private, no-store, must-revalidate" },
         { "key": "Vary", "value": "x-vercel-ip-country, Cookie" }
       ]
     },
