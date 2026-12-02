@@ -1,22 +1,26 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sayfa Bulunamadı — DurakAlarm</title>
-  <link rel="icon" type="image/png" href="assets/favicon.png" />
-  <link rel="apple-touch-icon" href="assets/app-icon.png" />
-  <link rel="stylesheet" href="styles.css" />
+  <title>Page Not Found / Sayfa Bulunamadı — DurakAlarm</title>
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="apple-touch-icon" href="/assets/app-icon.png" />
+  <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
   <header class="site-header">
     <div class="container nav-bar">
-      <a class="brand" href="index.html">
-        <img class="brand-icon" src="assets/app-icon.png" alt="DurakAlarm" width="34" height="34" />
+      <a class="brand" href="/">
+        <img class="brand-icon" src="/assets/app-icon.png" alt="DurakAlarm" width="34" height="34" />
         <span>DurakAlarm</span>
       </a>
       <div class="nav-actions">
-        <button class="icon-btn" type="button" data-theme-toggle aria-label="Temayı değiştir">
+        <div class="lang-switch" role="group" aria-label="Language selector">
+          <a class="lang-btn" href="/tr" data-lang-switch="tr">TR</a>
+          <a class="lang-btn active" href="/" data-lang-switch="en">EN</a>
+        </div>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch theme">
           <svg data-icon-sun viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
@@ -32,9 +36,11 @@
   <main>
     <div class="container-narrow error-box">
       <div class="error-code gradient-text">404</div>
-      <h1 style="margin:0 0 10px;">Aradığınız sayfa bulunamadı</h1>
-      <p style="margin:0 0 24px;color:var(--text-secondary);">Bağlantı değişmiş veya yanlış yazılmış olabilir.</p>
-      <a class="btn btn-primary" href="index.html">Ana Sayfaya Dön</a>
+      <h1 style="margin:0 0 10px;">Page not found / Sayfa bulunamadı</h1>
+      <p style="margin:0 0 24px;color:var(--text-secondary);">
+        The link may have moved or been mistyped. / Bağlantı değişmiş veya yanlış yazılmış olabilir.
+      </p>
+      <a class="btn btn-primary" href="/">Back to Home / Ana Sayfaya Dön</a>
     </div>
   </main>
 
@@ -42,13 +48,13 @@
     <div class="container footer-inner">
       <span>© 2026 DurakAlarm • Ahmet Efe Sezgin</span>
       <div class="footer-links">
-        <a href="privacy.html">Gizlilik Politikası</a>
-        <a href="support.html">Destek</a>
-        <a href="terms.html">Kullanım Koşulları</a>
+        <a href="/privacy">Privacy / Gizlilik</a>
+        <a href="/support">Support / Destek</a>
+        <a href="/terms">Terms / Koşullar</a>
       </div>
     </div>
   </footer>
 
-  <script src="app.js"></script>
+  <script src="/app.js"></script>
 </body>
 </html>

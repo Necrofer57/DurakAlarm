@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Destek — DurakAlarm</title>
+  <meta name="description" content="DurakAlarm destek sayfası, sıkça sorulan sorular ve geliştirici iletişim bilgileri." />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="apple-touch-icon" href="/assets/app-icon.png" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="/">
+        <img class="brand-icon" src="/assets/app-icon.png" alt="DurakAlarm" width="34" height="34" />
+        <span>DurakAlarm</span>
+      </a>
+      <nav class="nav-links" aria-label="Ana menü">
+        <a href="/">Ana Sayfa</a>
+        <a href="/privacy">Gizlilik</a>
+        <a class="active" href="/support">Destek</a>
+        <a href="/terms">Koşullar</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Dil seçimi">
+          <a class="lang-btn active" href="/tr/support" data-lang-switch="tr" aria-current="page">TR</a>
+          <a class="lang-btn" href="/support" data-lang-switch="en">EN</a>
+        </div>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Temayı değiştir">
+          <svg data-icon-sun viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg data-icon-moon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+        <button class="icon-btn mobile-menu-btn" type="button" data-mobile-menu-btn aria-label="Menüyü aç" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-drawer" data-mobile-drawer>
+      <a href="/">Ana Sayfa</a>
+      <a href="/privacy">Gizlilik Politikası</a>
+      <a class="active" href="/support">Destek</a>
+      <a href="/terms">Kullanım Koşulları</a>
+      <a href="/support" data-lang-switch="en">English (EN)</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container-narrow">
+        <span class="badge-pill">Yardım Merkezi</span>
+        <h1 class="page-title">DurakAlarm Destek</h1>
+        <p class="page-meta">Sıkça sorulan sorular, alarm güvenilirliği ipuçları ve doğrudan iletişim.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container-narrow doc-stack">
+        <article class="doc-card">
+          <h2>Bize Doğrudan Ulaşın</h2>
+          <p>Hata bildirimi, özellik önerisi veya yardım için e-posta gönderebilirsiniz:</p>
+          <p style="margin-top: 14px;">
+            <a class="btn btn-primary" href="mailto:sezgin45efe@gmail.com?subject=DurakAlarm%20Destek">sezgin45efe@gmail.com</a>
+          </p>
+        </article>
+
+        <div class="faq-list">
+          <div class="faq-item open">
+            <button class="faq-trigger" type="button" aria-expanded="true">
+              <span>Ekran kilitliyken alarmın çalması için hangi izinler gerekir?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="faq-panel">
+              iPhone'unuzda <strong>Ayarlar &gt; DurakAlarm &gt; Konum</strong> iznini <strong>"Her Zaman"</strong> ve
+              <strong>Tam Konum</strong> açık olarak ayarlamanız önerilir. Ayrıca <strong>Bildirimler</strong> ve (iOS 26+ cihazlarda)
+              <strong>Alarm</strong> izninin açık olması gerekir.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>Alarm sesi neden kısık çalıyor olabilir?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="faq-panel">
+              Uygulama içi alarm tonları iPhone'un medya ses seviyesini kullanır. Yolculuk öncesinde yan ses tuşlarıyla sesi yükseltin
+              veya Ayarlar'dan (iOS 26+) <strong>iPhone Sistem Alarmı</strong> seçeneğini tercih edin.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>Metro ve tünellerde GPS sinyali kesilirse ne olur?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="faq-panel">
+              Yer altı metro hatları veya uzun tünellerde GPS sinyali zayıflayabilir. Bu tür hatlarda alarm yarıçapını biraz daha
+              geniş (ör. 750 m – 1 km) tutmanız ve çift çember ön uyarı özelliğini açmanız önerilir.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 DurakAlarm • Ahmet Efe Sezgin</span>
+      <div class="footer-links">
+        <a href="/">Ana Sayfa</a>
+        <a href="/privacy">Gizlilik Politikası</a>
+        <a href="/terms">Kullanım Koşulları</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

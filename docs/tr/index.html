@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DurakAlarm — Toplu Taşıma Konum Alarmı</title>
+  <meta name="description" content="Metro, metrobüs, otobüs veya tren yolculuğunda uyurken seçtiğiniz durağa yaklaştığınızda sizi uyandıran %100 cihaz içi iPhone konum alarmı." />
+  <meta property="og:title" content="DurakAlarm — Toplu Taşıma Konum Alarmı" />
+  <meta property="og:description" content="Durağınızı seçin, çember yarıçapını ayarlayın, rahatça uyuyun. Ekran kilitliyken bile çalışır, tamamen ücretsiz ve %100 cihaz içi." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/assets/app-icon.png" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="apple-touch-icon" href="/assets/app-icon.png" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="/">
+        <img class="brand-icon" src="/assets/app-icon.png" alt="DurakAlarm" width="34" height="34" />
+        <span>DurakAlarm</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Ana menü">
+        <a href="/#ozellikler">Özellikler</a>
+        <a href="/#nasil-calisir">Nasıl Çalışır</a>
+        <a href="/privacy">Gizlilik</a>
+        <a href="/support">Destek</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Dil seçimi">
+          <a class="lang-btn active" href="/tr" data-lang-switch="tr" aria-current="page">TR</a>
+          <a class="lang-btn" href="/" data-lang-switch="en">EN</a>
+        </div>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Temayı değiştir">
+          <svg data-icon-sun viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg data-icon-moon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+        <button class="icon-btn mobile-menu-btn" type="button" data-mobile-menu-btn aria-label="Menüyü aç" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" data-mobile-drawer>
+      <a href="/#ozellikler">Özellikler</a>
+      <a href="/#nasil-calisir">Nasıl Çalışır</a>
+      <a href="/privacy">Gizlilik Politikası</a>
+      <a href="/support">Destek</a>
+      <a href="/terms">Kullanım Koşulları</a>
+      <a href="/" data-lang-switch="en">English (EN)</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div>
+          <span class="badge-pill">
+            <span class="badge-dot" aria-hidden="true"></span>
+            iPhone İçin • Tamamen Ücretsiz • %100 Cihaz İçi
+          </span>
+          <h1 class="hero-title">
+            Toplu taşımada <span class="gradient-text">rahatça uyuyun</span>, durağınızı kaçırmayın.
+          </h1>
+          <p class="hero-lead">
+            DurakAlarm; metro, metrobüs, otobüs veya tren yolculuklarında seçtiğiniz durağa
+            yaklaştığınızda ekranınız kilitli olsa bile sizi zamanında uyandıran sade ve güvenilir bir konum alarmıdır.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="/#ozellikler">Özellikleri Keşfet</a>
+            <a class="btn" href="/support">Destek &amp; SSS</a>
+          </div>
+          <div class="hero-meta">
+            <span>✓ Reklamsız &amp; Ücretsiz</span>
+            <span>✓ Hesap Gerektirmez</span>
+            <span>✓ iOS 17+ &amp; AlarmKit</span>
+          </div>
+        </div>
+
+        <div class="demo-wrap">
+          <div class="iphone-frame">
+            <div class="iphone-screen">
+              <div class="dynamic-island" aria-hidden="true"></div>
+
+              <div class="map-canvas">
+                <div class="map-grid-lines"></div>
+                <div class="map-water"></div>
+                <div class="map-road r1"></div>
+                <div class="map-road r2"></div>
+
+                <div class="map-top-pill">
+                  <span>Durak Seç</span>
+                  <div class="stop-switcher">
+                    <button class="stop-chip active" type="button" data-demo-stop="kadikoy" data-stop-name="Kadıköy İskele" data-stop-dist="4,2 km kaldı" data-stop-top="48%" data-stop-left="58%">Kadıköy</button>
+                    <button class="stop-chip" type="button" data-demo-stop="mecidiyekoy" data-stop-name="Mecidiyeköy Metrobüs" data-stop-dist="6,8 km kaldı" data-stop-top="38%" data-stop-left="46%">Mecidiyeköy</button>
+                    <button class="stop-chip" type="button" data-demo-stop="besiktas" data-stop-name="Beşiktaş Meydan" data-stop-dist="2,9 km kaldı" data-stop-top="54%" data-stop-left="50%">Beşiktaş</button>
+                  </div>
+                </div>
+
+                <div class="geofence-anchor" id="demo-anchor">
+                  <div class="prealert-ring" id="demo-prealert-ring"></div>
+                  <div class="alarm-ring" id="demo-alarm-ring"></div>
+                  <div class="alarm-pin" title="Hedef Durak">D</div>
+                </div>
+
+                <div class="user-dot" title="Konumunuz"></div>
+              </div>
+
+              <div class="phone-panel">
+                <div class="panel-header">
+                  <p class="panel-title" id="demo-stop-title">Kadıköy İskele</p>
+                  <span class="panel-dist" id="demo-stop-dist">4,2 km kaldı</span>
+                </div>
+
+                <div class="slider-row">
+                  <div class="slider-labels">
+                    <span>Alarm Çemberi</span>
+                    <span id="demo-radius-label">750 m</span>
+                  </div>
+                  <input id="demo-radius" type="range" min="250" max="2000" step="50" value="750" aria-label="Alarm çember yarıçapı" />
+                </div>
+
+                <label class="toggle-row">
+                  <span>Çift Çember Ön Uyarı (+1 km)</span>
+                  <input id="demo-prealert" type="checkbox" checked />
+                </label>
+
+                <button class="demo-arm-btn" id="demo-test-btn" type="button">Alarmı Test Et</button>
+              </div>
+
+              <div class="ringing-overlay" id="demo-ringing-overlay" role="dialog" aria-label="Alarm Önizleme">
+                <div></div>
+                <div class="ringing-bell-wrap">
+                  <div class="pulse-circle"></div>
+                  <div class="pulse-circle delay"></div>
+                  <div class="bell-badge">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M12 2a7 7 0 0 0-7 7v3.586l-1.707 1.707A1 1 0 0 0 4 16h16a1 1 0 0 0 .707-1.707L19 12.586V9a7 7 0 0 0-7-7Zm0 20a3 3 0 0 1-2.83-2h5.66A3 3 0 0 1 12 22Z"/>
+                    </svg>
+                  </div>
+                </div>
+                <div>
+                  <h3 style="margin:0 0 6px;font-size:1.35rem;">Durağınıza Yaklaştınız!</h3>
+                  <p id="demo-ringing-title" style="margin:0;opacity:0.86;font-size:0.95rem;">Kadıköy İskele</p>
+                </div>
+                <button class="ringing-stop-btn" id="demo-stop-btn" type="button">Alarmı Durdur</button>
+              </div>
+            </div>
+          </div>
+          <p class="demo-caption">Etkileşimli önizleme: Durak değiştirin, çemberi ayarlayın veya alarmı test edin.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="ozellikler">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Özellikler</div>
+          <h2 class="section-title">Yolculuğunuz boyunca güvenilir uyarı</h2>
+          <p class="section-desc">Karmaşık menüler olmadan yalnızca durağınızı seçmeniz ve dinlenmeniz için tasarlandı.</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+              </svg>
+            </div>
+            <h3>Harita &amp; Akıllı Arama</h3>
+            <p>Haritada istediğiniz noktaya dokunun ya da durak, istasyon veya adres arayın. Mesafeyi ve çemberi canlı takip edin.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon blue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <circle cx="12" cy="12" r="4"></circle>
+              </svg>
+            </div>
+            <h3>Ayarlanabilir Yarıçap</h3>
+            <p>100 m – 5 km arasında durak çemberinizi belirleyin. İneceğiniz yere kaç metre kaldığını anlık görün.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon coral">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path>
+                <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path>
+              </svg>
+            </div>
+            <h3>Çift Çember Ön Uyarı</h3>
+            <p>Ana durak çemberinin dışında ikincil bir ön uyarı çemberi açın; durağa varmadan önce toparlanmaya vaktiniz olsun.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon green">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+            </div>
+            <h3>Favori Duraklar</h3>
+            <p>Ev, iş, okul veya sık kullandığınız durakları kaydedin; arama ekranının en üstünden tek dokunuşla alarm kurun.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon coral">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+              </svg>
+            </div>
+            <h3>6 Alarm Sesi &amp; AlarmKit</h3>
+            <p>Güçlü uyandırma tonları veya iOS 26+ cihazlarda yerel iPhone Sistem Alarmı (AlarmKit) ile kilit ekranında bile uyanın.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon blue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"></path>
+              </svg>
+            </div>
+            <h3>Açık ve Koyu Tema</h3>
+            <p>Gündüz ve gece yolculuklarında gözünüzü yormayan, iOS sistem temasını takip eden veya manuel seçilebilen arayüz.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="nasil-calisir">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Nasıl Çalışır?</div>
+          <h2 class="section-title">3 adımda huzurlu yolculuk</h2>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h3>Durağı Seçin</h3>
+            <p>İnmek istediğiniz durağı arayarak, favorilerinizden seçerek veya haritaya dokunarak belirleyin.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h3>Çemberi Ayarlayın</h3>
+            <p>Durağa kaç metre kala uyanmak istediğinizi (100 m – 5 km) kaydırıcıyla veya hazır seçeneklerle seçin.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h3>Alarmı Kurun ve Dinlenin</h3>
+            <p>Ekranı kilitleyip telefonunuzu cebinize koyabilirsiniz. Çembere girdiğinizde DurakAlarm sizi uyandırır.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="privacy-banner">
+          <div>
+            <h2>Konumunuz Yalnızca Cihazınızda Kalır</h2>
+            <p>
+              DurakAlarm hiçbir sunucuya bağlanmaz, reklam ağı veya üçüncü taraf takip aracı içermez.
+              Konum verileriniz ve favori duraklarınız yalnızca kendi iPhone'unuzda işlenir.
+            </p>
+            <div class="privacy-pills">
+              <span class="privacy-pill">Sıfır Veri Toplama</span>
+              <span class="privacy-pill">Harici Sunucu Yok</span>
+              <span class="privacy-pill">Apple MapKit &amp; CoreLocation</span>
+            </div>
+          </div>
+          <a class="btn btn-primary" href="/privacy">Gizlilik Politikası</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sss">
+      <div class="container-narrow">
+        <div class="section-header">
+          <div class="section-eyebrow">SSS</div>
+          <h2 class="section-title">Sıkça Sorulan Sorular</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>Ekran kilitliyken alarmın çalması için hangi izinler gerekir?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="faq-panel">
+              iPhone'unuzda <strong>Ayarlar &gt; DurakAlarm &gt; Konum</strong> iznini <strong>"Her Zaman"</strong> ve <strong>Tam Konum</strong> açık olarak ayarlamanız önerilir. Ayrıca Bildirim ve (iOS 26+ cihazlarda) Alarm izninin açık olması gerekir.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>Metro veya tünellerde GPS kesilirse ne olur?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="faq-panel">
+              Yer altı hatlarında GPS sinyali zayıflayabilir. Bu gibi hatlarda yarıçapı daha geniş (750 m – 1 km) tutmanız ve çift çember ön uyarıyı açmanız önerilir.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>DurakAlarm ücretli mi veya hesap gerekiyor mu?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="faq-panel">
+              Hayır. DurakAlarm tüm özellikleriyle tamamen ücretsizdir, reklamsızdır ve hiçbir üyelik veya giriş gerektirmez.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 DurakAlarm • Ahmet Efe Sezgin</span>
+      <div class="footer-links">
+        <a href="/privacy">Gizlilik Politikası</a>
+        <a href="/support">Destek</a>
+        <a href="/terms">Kullanım Koşulları</a>
+        <a href="https://github.com/Necrofer57/DurakAlarm" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

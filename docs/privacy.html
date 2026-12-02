@@ -1,29 +1,33 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gizlilik Politikası — DurakAlarm</title>
-  <meta name="description" content="DurakAlarm Gizlilik Politikası. Konum verileriniz ve favori duraklarınız yalnızca kendi iPhone'unuzda işlenir." />
-  <link rel="icon" type="image/png" href="assets/favicon.png" />
-  <link rel="apple-touch-icon" href="assets/app-icon.png" />
-  <link rel="stylesheet" href="styles.css" />
+  <title>Privacy Policy — DurakAlarm</title>
+  <meta name="description" content="DurakAlarm Privacy Policy. Your location data and favorite stops are processed strictly on your own iPhone." />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="apple-touch-icon" href="/assets/app-icon.png" />
+  <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
   <header class="site-header">
     <div class="container nav-bar">
-      <a class="brand" href="index.html">
-        <img class="brand-icon" src="assets/app-icon.png" alt="DurakAlarm" width="34" height="34" />
+      <a class="brand" href="/">
+        <img class="brand-icon" src="/assets/app-icon.png" alt="DurakAlarm" width="34" height="34" />
         <span>DurakAlarm</span>
       </a>
-      <nav class="nav-links" aria-label="Ana menü">
-        <a href="index.html">Ana Sayfa</a>
-        <a class="active" href="privacy.html">Gizlilik</a>
-        <a href="support.html">Destek</a>
-        <a href="terms.html">Koşullar</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a class="active" href="/privacy">Privacy</a>
+        <a href="/support">Support</a>
+        <a href="/terms">Terms</a>
       </nav>
       <div class="nav-actions">
-        <button class="icon-btn" type="button" data-theme-toggle aria-label="Temayı değiştir">
+        <div class="lang-switch" role="group" aria-label="Language selector">
+          <a class="lang-btn" href="/tr/privacy" data-lang-switch="tr">TR</a>
+          <a class="lang-btn active" href="/privacy" data-lang-switch="en" aria-current="page">EN</a>
+        </div>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch theme">
           <svg data-icon-sun viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
@@ -32,7 +36,7 @@
             <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
           </svg>
         </button>
-        <button class="icon-btn mobile-menu-btn" type="button" data-mobile-menu-btn aria-label="Menüyü aç" aria-expanded="false">
+        <button class="icon-btn mobile-menu-btn" type="button" data-mobile-menu-btn aria-label="Open menu" aria-expanded="false">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <path d="M4 7h16M4 12h16M4 17h16"></path>
           </svg>
@@ -40,75 +44,65 @@
       </div>
     </div>
     <div class="mobile-drawer" data-mobile-drawer>
-      <a href="index.html">Ana Sayfa</a>
-      <a class="active" href="privacy.html">Gizlilik Politikası</a>
-      <a href="support.html">Destek</a>
-      <a href="terms.html">Kullanım Koşulları</a>
+      <a href="/">Home</a>
+      <a class="active" href="/privacy">Privacy Policy</a>
+      <a href="/support">Support</a>
+      <a href="/terms">Terms of Use</a>
+      <a href="/tr/privacy" data-lang-switch="tr">Türkçe (TR)</a>
     </div>
   </header>
 
   <main>
     <section class="page-hero">
       <div class="container-narrow">
-        <span class="badge-pill">Sıfır Veri Toplama</span>
-        <h1 class="page-title">Gizlilik Politikası</h1>
-        <p class="page-meta">Yürürlük Tarihi: 2 Aralık 2026 • Geliştirici: Ahmet Efe Sezgin</p>
+        <span class="badge-pill">Zero Data Collection</span>
+        <h1 class="page-title">Privacy Policy</h1>
+        <p class="page-meta">Effective Date: December 2, 2026 • Developer: Ahmet Efe Sezgin</p>
       </div>
     </section>
 
     <section>
       <div class="container-narrow doc-stack">
         <article class="doc-card">
-          <h2>1. Konum Verileriniz Cihazınızda Kalır</h2>
+          <h2>1. Your Location Data Stays On-Device</h2>
           <p>
-            DurakAlarm hiçbir harici sunucuya, veritabanına, reklam ağına veya üçüncü taraf analiz servisine bağlanmaz.
-            Ön planda ve arka planda alınan konum bilgileriniz (<code>CoreLocation</code>) yalnızca seçtiğiniz durağa olan mesafeyi
-            hesaplamak ve belirlediğiniz alarm çemberine girdiğinizde sizi uyandırmak amacıyla doğrudan kendi cihazınızda işlenir.
+            DurakAlarm does not connect to any external server, database, advertising network, or third-party analytics SDK.
+            Foreground and background location updates (<code>CoreLocation</code>) are processed strictly on your device
+            solely to calculate the distance to your chosen stop and trigger your wake-up alarm when you enter the geofence.
           </p>
-          <p>Konum verileriniz cihazınızdan dışarı gönderilmez, kaydedilip paylaşılmaz ve satılmaz.</p>
+          <p>Your location data is never transmitted off your device, logged externally, shared, or sold.</p>
         </article>
 
         <article class="doc-card">
-          <h2>2. Harita ve Durak / Adres Arama</h2>
+          <h2>2. Maps and Place Search</h2>
           <p>
-            Harita görüntüleme ve durak/adres aramaları Apple'ın yerleşik <code>MapKit</code> servisi üzerinden doğrudan cihazınız ile
-            Apple servisleri arasında gerçekleştirilir. DurakAlarm bu aramaları kendi sunucularından geçirmez veya saklamaz.
-          </p>
-        </article>
-
-        <article class="doc-card">
-          <h2>3. Cihaz İçi Yerel Depolama</h2>
-          <p>
-            Kayıtlı favori duraklarınız, tema ve alarm sesi tercihleriniz ile aktif kurulmuş alarm durumunuz yalnızca
-            cihazınızın yerel depolama alanında (<code>UserDefaults</code>) tutulur. Uygulamayı sildiğinizde bu yerel veriler de silinir.
+            Map rendering and stop or address searches run directly between your device and Apple services via Apple's built-in
+            <code>MapKit</code> framework. DurakAlarm never proxies, inspects, or stores your search queries.
           </p>
         </article>
 
         <article class="doc-card">
-          <h2>4. İzinler (Konum, Bildirim ve Alarm)</h2>
+          <h2>3. Local On-Device Storage</h2>
           <p>
-            Uygulama yalnızca temel işlevini yerine getirmek için konum, yerel bildirim ve iOS 26+ cihazlarda sistem alarmı
-            (<code>AlarmKit</code>) izinlerini ister. Bu izinler reklam, takip (App Tracking Transparency) veya profilleme amacıyla kullanılmaz.
+            Your saved favorite stops, theme and alarm sound preferences, and active alarm state are stored exclusively in
+            your device's local storage (<code>UserDefaults</code>). Uninstalling the app permanently removes this local data.
           </p>
         </article>
 
         <article class="doc-card">
-          <h2>5. İletişim</h2>
+          <h2>4. Permissions (Location, Notifications &amp; Alarms)</h2>
           <p>
-            Gizlilik politikasıyla ilgili her türlü sorunuz için bizimle iletişime geçebilirsiniz:
+            The app only requests Location, Local Notifications, and system Alarm (<code>AlarmKit</code> on iOS 26+) permissions
+            to deliver its core wake-up functionality. These permissions are never used for advertising, cross-app tracking
+            (App Tracking Transparency), or profiling.
+          </p>
+        </article>
+
+        <article class="doc-card">
+          <h2>5. Contact</h2>
+          <p>
+            If you have any questions about this Privacy Policy, please reach out at:
             <a class="text-link" href="mailto:sezgin45efe@gmail.com">sezgin45efe@gmail.com</a>
-          </p>
-        </article>
-
-        <article class="doc-card">
-          <h2>English Summary (App Privacy Overview)</h2>
-          <p>
-            <strong>DurakAlarm</strong> does not collect, transmit, store on external servers, sell, or share any personal data.
-            It uses zero third-party analytics, ads, or tracking SDKs. Foreground and background location (<code>CoreLocation</code>) is
-            processed strictly on-device solely to measure distance to your chosen destination and trigger your wake-up alarm.
-            Map tiles and place search use Apple's built-in <code>MapKit</code> directly from the device. Favorite stops, settings, and
-            active alarm snapshots are stored locally on the device (<code>UserDefaults</code>). Contact:
-            <a class="text-link" href="mailto:sezgin45efe@gmail.com">sezgin45efe@gmail.com</a>.
           </p>
         </article>
       </div>
@@ -119,13 +113,13 @@
     <div class="container footer-inner">
       <span>© 2026 DurakAlarm • Ahmet Efe Sezgin</span>
       <div class="footer-links">
-        <a href="index.html">Ana Sayfa</a>
-        <a href="support.html">Destek</a>
-        <a href="terms.html">Kullanım Koşulları</a>
+        <a href="/">Home</a>
+        <a href="/support">Support</a>
+        <a href="/terms">Terms of Use</a>
       </div>
     </div>
   </footer>
 
-  <script src="app.js"></script>
+  <script src="/app.js"></script>
 </body>
 </html>
