@@ -41,11 +41,16 @@
 .
 ├── Info.plist                      # Arka plan location/audio ve izin açıklamaları
 ├── DurakAlarm.storekit             # Yerel StoreKit 2 test yapılandırması
-├── docs/                           # Statik tanıtım, gizlilik, destek ve koşullar sayfaları
+├── vercel.json                     # Vercel statik yayın yapılandırması (outputDirectory: docs)
+├── docs/                           # Vercel & GitHub Pages web sitesi (tanıtım, gizlilik, destek, koşullar)
 │   ├── index.html
 │   ├── privacy.html
 │   ├── support.html
-│   └── terms.html
+│   ├── terms.html
+│   ├── 404.html
+│   ├── styles.css
+│   ├── app.js
+│   └── assets/
 └── DurakAlarm/
     ├── DurakAlarmApp.swift         # Uygulama giriş noktası
     ├── ContentView.swift           # Ana harita görünümü ve durum yönetimi
@@ -88,9 +93,9 @@
 
 ---
 
-## Web Sayfaları (`docs/`)
+## Web Sitesi (`docs/` & Vercel)
 
-`docs/` klasörü; App Store Connect için gereken **Gizlilik Politikası**, **Destek** ve **Kullanım Koşulları** sayfalarını içerir ve GitHub Pages / Vercel gibi platformlarda doğrudan yayınlanmaya hazırdır.
+`docs/` klasörü; etkileşimli tanıtım sayfasını (`index.html`) ve App Store Connect için gereken **Gizlilik Politikası** (`privacy.html`), **Destek** (`support.html`) ve **Kullanım Koşulları** (`terms.html`) sayfalarını içerir. Kök dizindeki [vercel.json](./vercel.json) ile ek derleme adımı olmadan doğrudan **Vercel** üzerinde yayınlanmaya hazırdır.
 
 ---
 
