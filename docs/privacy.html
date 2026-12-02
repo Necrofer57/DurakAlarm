@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gizlilik Politikası — DurakAlarm</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --text: #111827;
+      --muted: #4b5563;
+      --border: #e5e7eb;
+      --accent: #4f46e5;
+      --accent-soft: rgba(79, 70, 229, 0.1);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1020;
+        --surface: #131a2e;
+        --text: #f3f4f6;
+        --muted: #9ca3af;
+        --border: #24304d;
+        --accent: #818cf8;
+        --accent-soft: rgba(129, 140, 248, 0.14);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .nav {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+    nav a:hover, nav a.active { color: var(--accent); }
+    main {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.9rem;
+    }
+    .meta {
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    h2 {
+      margin: 0 0 8px;
+      font-size: 1.12rem;
+    }
+    p {
+      margin: 0 0 10px;
+      color: var(--muted);
+    }
+    p:last-child { margin-bottom: 0; }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    a { color: var(--accent); }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="brand" href="index.html">DurakAlarm</a>
+      <nav>
+        <a href="index.html">Ana Sayfa</a>
+        <a class="active" href="privacy.html">Gizlilik Politikası</a>
+        <a href="support.html">Destek</a>
+        <a href="terms.html">Kullanım Koşulları</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <span class="badge">Sıfır Veri Toplama</span>
+    <h1>Gizlilik Politikası</h1>
+    <p class="meta">Yürürlük Tarihi: 2 Aralık 2026 • Geliştirici: Ahmet Efe Sezgin</p>
+
+    <section class="card">
+      <h2>1. Konum Verileriniz Cihazınızda Kalır</h2>
+      <p>
+        DurakAlarm hiçbir harici sunucuya, veritabanına, reklam ağına veya üçüncü taraf analiz servisine bağlanmaz.
+        Ön planda ve arka planda alınan konum bilgileriniz (`CoreLocation`) yalnızca seçtiğiniz durağa olan mesafeyi
+        hesaplamak ve belirlediğiniz alarm çemberine girdiğinizde sizi uyandırmak amacıyla doğrudan kendi cihazınızda işlenir.
+      </p>
+      <p>
+        Konum verileriniz cihazınızdan dışarı gönderilmez, kaydedilip paylaşılmaz ve satılmaz.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>2. Harita ve Durak / Adres Arama</h2>
+      <p>
+        Harita görüntüleme ve durak/adres aramaları Apple'ın yerleşik `MapKit` servisi üzerinden doğrudan cihazınız ile
+        Apple servisleri arasında gerçekleştirilir. DurakAlarm bu aramaları kendi sunucularından geçirmez veya saklamaz.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>3. Cihaz İçi Yerel Depolama</h2>
+      <p>
+        Kayıtlı favori duraklarınız, tema ve alarm sesi tercihleriniz ile aktif kurulmuş alarm durumunuz yalnızca
+        cihazınızın yerel depolama alanında (`UserDefaults`) tutulur. Uygulamayı sildiğinizde bu yerel veriler de silinir.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>4. İzinler (Konum, Bildirim ve Alarm)</h2>
+      <p>
+        Uygulama yalnızca temel işlevini yerine getirmek için konum, yerel bildirim ve iOS 26+ cihazlarda sistem alarmı
+        (`AlarmKit`) izinlerini ister. Bu izinler reklam, takip (`App Tracking Transparency`) veya profilleme amacıyla kullanılmaz.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>5. İletişim</h2>
+      <p>
+        Gizlilik politikasıyla ilgili her türlü sorunuz için bizimle iletişime geçebilirsiniz:
+        <a href="mailto:sezgin45efe@gmail.com">sezgin45efe@gmail.com</a>
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>English Summary (App Privacy Overview)</h2>
+      <p>
+        <strong>DurakAlarm</strong> does not collect, transmit, store on external servers, sell, or share any personal data.
+        It uses zero third-party analytics, ads, or tracking SDKs. Foreground and background location (`CoreLocation`) is
+        processed strictly on-device solely to measure distance to your chosen destination and trigger your wake-up alarm.
+        Map tiles and place search use Apple's built-in `MapKit` directly from the device. Favorite stops, settings, and
+        active alarm snapshots are stored locally on the device (`UserDefaults`). Contact:
+        <a href="mailto:sezgin45efe@gmail.com">sezgin45efe@gmail.com</a>.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 DurakAlarm • Ahmet Efe Sezgin
+  </footer>
+</body>
+</html>

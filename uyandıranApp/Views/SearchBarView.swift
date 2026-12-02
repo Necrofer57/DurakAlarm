@@ -38,11 +38,27 @@ struct SearchTriggerButton: View {
 /// Modal search sheet powered by a native UIKit UITextField so typing never drops characters over MapKit.
 struct PlaceSearchSheet: View {
     @Bindable var searchManager: PlaceSearchManager
+    @Bindable var favoritesStore: FavoriteStopsStore
     var onSelect: (CLLocationCoordinate2D, String, String?) -> Void
+    var onSelectFavorite: (FavoriteStop) -> Void
+    var onSaveAsFavorite: (CLLocationCoordinate2D, String, String?) -> Void
 
     @Environment(\.dismiss) private var dismiss
     @State private var isResolving = false
+    @State private var savingSuggestionID: String?
     @State private var clearTrigger = 0
+
+    private var trimmedQuery: String {
+        searchManager.query.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    private var filteredFavorites: [FavoriteStop] {
+        guard !trimmedQuery.isEmpty else { return favoritesStore.stops }
+        return favoritesStore.stops.filter { stop in
+            stop.name.localizedCaseInsensitiveContains(trimmedQuery)
+                || (stop.subtitle?.localizedCaseInsensitiveContains(trimmedQuery) ?? false)
+        }
+    }
 
     var body: some View {
         NavigationStack {
@@ -97,40 +113,127 @@ struct PlaceSearchSheet: View {
                     .padding(.top, 8)
                 }
 
-                if searchManager.suggestions.isEmpty {
+                if filteredFavorites.isEmpty && searchManager.suggestions.isEmpty {
                     emptyOrHintState
                 } else {
-                    List(searchManager.suggestions) { suggestion in
-                        Button {
-                            selectSuggestion(suggestion.completion)
-                        } label: {
-                            HStack(spacing: 12) {
-                                Image(systemName: "mappin.circle.fill")
-                                    .font(.title3)
-                                    .foregroundStyle(.indigo)
+                    List {
+                        if !filteredFavorites.isEmpty {
+                            Section("Favori Duraklar") {
+                                ForEach(filteredFavorites) { stop in
+                                    Button {
+                                        selectFavorite(stop)
+                                    } label: {
+                                        HStack(spacing: 12) {
+                                            ZStack {
+                                                Circle()
+                                                    .fill(.orange.opacity(0.15))
+                                                    .frame(width: 34, height: 34)
+                                                Image(systemName: stop.iconName)
+                                                    .font(.subheadline.weight(.semibold))
+                                                    .foregroundStyle(.orange)
+                                            }
 
-                                VStack(alignment: .leading, spacing: 2) {
-                                    Text(suggestion.title)
-                                        .font(.subheadline.weight(.semibold))
-                                        .foregroundStyle(.primary)
-                                        .lineLimit(1)
+                                            VStack(alignment: .leading, spacing: 2) {
+                                                Text(stop.name)
+                                                    .font(.subheadline.weight(.semibold))
+                                                    .foregroundStyle(.primary)
+                                                    .lineLimit(1)
 
-                                    if !suggestion.subtitle.isEmpty {
-                                        Text(suggestion.subtitle)
-                                            .font(.caption)
-                                            .foregroundStyle(.secondary)
-                                            .lineLimit(1)
+                                                HStack(spacing: 4) {
+                                                    if let subtitle = stop.subtitle, !subtitle.isEmpty {
+                                                        Text(subtitle)
+                                                            .lineLimit(1)
+                                                        Text("•")
+                                                    }
+                                                    Text(DistanceFormatter.format(stop.radius))
+                                                }
+                                                .font(.caption)
+                                                .foregroundStyle(.secondary)
+                                            }
+
+                                            Spacer(minLength: 0)
+
+                                            Image(systemName: "star.fill")
+                                                .font(.subheadline)
+                                                .foregroundStyle(.orange)
+                                        }
+                                        .padding(.vertical, 4)
+                                        .contentShape(Rectangle())
+                                    }
+                                    .buttonStyle(.plain)
+                                    .swipeActions(edge: .trailing, allowsFullSwipe: true) {
+                                        Button(role: .destructive) {
+                                            favoritesStore.remove(id: stop.id)
+                                        } label: {
+                                            Label("Sil", systemImage: "trash")
+                                        }
                                     }
                                 }
-
-                                Spacer(minLength: 0)
                             }
-                            .padding(.vertical, 4)
-                            .contentShape(Rectangle())
                         }
-                        .buttonStyle(.plain)
+
+                        if !searchManager.suggestions.isEmpty {
+                            Section("Arama Sonuçları") {
+                                ForEach(searchManager.suggestions) { suggestion in
+                                    let isAlreadySaved = favoritesStore.stops.contains {
+                                        $0.name.localizedCaseInsensitiveCompare(suggestion.title) == .orderedSame
+                                    }
+
+                                    HStack(spacing: 12) {
+                                        Button {
+                                            selectSuggestion(suggestion.completion)
+                                        } label: {
+                                            HStack(spacing: 12) {
+                                                Image(systemName: "mappin.circle.fill")
+                                                    .font(.title3)
+                                                    .foregroundStyle(.indigo)
+
+                                                VStack(alignment: .leading, spacing: 2) {
+                                                    Text(suggestion.title)
+                                                        .font(.subheadline.weight(.semibold))
+                                                        .foregroundStyle(.primary)
+                                                        .lineLimit(1)
+
+                                                    if !suggestion.subtitle.isEmpty {
+                                                        Text(suggestion.subtitle)
+                                                            .font(.caption)
+                                                            .foregroundStyle(.secondary)
+                                                            .lineLimit(1)
+                                                    }
+                                                }
+
+                                                Spacer(minLength: 0)
+                                            }
+                                            .padding(.vertical, 4)
+                                            .contentShape(Rectangle())
+                                        }
+                                        .buttonStyle(.plain)
+
+                                        Button {
+                                            saveSuggestionAsFavorite(suggestion)
+                                        } label: {
+                                            if savingSuggestionID == suggestion.id {
+                                                ProgressView()
+                                                    .controlSize(.small)
+                                                    .frame(width: 28, height: 28)
+                                            } else {
+                                                Image(systemName: isAlreadySaved ? "star.fill" : "star")
+                                                    .font(.body)
+                                                    .foregroundStyle(isAlreadySaved ? .orange : .secondary)
+                                                    .frame(width: 28, height: 28)
+                                                    .contentShape(Rectangle())
+                                            }
+                                        }
+                                        .buttonStyle(.plain)
+                                        .disabled(savingSuggestionID != nil)
+                                        .accessibilityLabel(isAlreadySaved ? "Favorilerden çıkar" : "Favori durak olarak kaydet")
+                                    }
+                                }
+                            }
+                        }
                     }
                     .listStyle(.plain)
+                    .scrollDismissesKeyboard(.interactively)
                 }
             }
             .navigationTitle("Hedef Ara")
@@ -175,6 +278,24 @@ struct PlaceSearchSheet: View {
             Spacer()
         }
         .frame(maxWidth: .infinity)
+    }
+
+    private func selectFavorite(_ stop: FavoriteStop) {
+        searchManager.clear()
+        clearTrigger += 1
+        dismiss()
+        onSelectFavorite(stop)
+    }
+
+    private func saveSuggestionAsFavorite(_ suggestion: SearchSuggestion) {
+        savingSuggestionID = suggestion.id
+        Task {
+            let resolved = await searchManager.resolve(suggestion.completion)
+            savingSuggestionID = nil
+            if let resolved {
+                onSaveAsFavorite(resolved.coordinate, resolved.title, resolved.subtitle)
+            }
+        }
     }
 
     private func selectSuggestion(_ completion: MKLocalSearchCompletion) {

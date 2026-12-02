@@ -459,7 +459,9 @@ final class LocationAlarmManager {
         hasTriggeredPreAlert = persisted.hasTriggeredPreAlert
         restoredPreAlertRadius = persisted.preAlertRadius
         state = .armed
-        startIfNeeded()
+        Task { @MainActor [weak self] in
+            self?.startIfNeeded()
+        }
     }
 
     private func consumeFreeQuotaOnce() {

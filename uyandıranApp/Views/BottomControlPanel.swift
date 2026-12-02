@@ -102,52 +102,54 @@ struct BottomControlPanel: View {
 
     @ViewBuilder
     private var quotaBanner: some View {
-        if subscriptionManager.hasProAccess {
-            HStack(spacing: 6) {
-                Image(systemName: "crown.fill")
-                    .font(.caption2)
-                    .foregroundStyle(.indigo)
-                Text("Pro • Sınırsız Alarm")
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(.indigo)
-            }
-            .padding(.horizontal, 10)
-            .padding(.vertical, 5)
-            .background(.indigo.opacity(0.12), in: Capsule())
-        } else {
-            Button(action: onOpenPaywall) {
+        if SubscriptionManager.isMonetizationEnabled {
+            if subscriptionManager.hasProAccess {
                 HStack(spacing: 6) {
-                    Image(systemName: subscriptionManager.remainingFreeAlarms > 0 ? "alarm" : "crown.fill")
+                    Image(systemName: "crown.fill")
                         .font(.caption2)
+                        .foregroundStyle(.indigo)
+                    Text("Pro • Sınırsız Alarm")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.indigo)
+                }
+                .padding(.horizontal, 10)
+                .padding(.vertical, 5)
+                .background(.indigo.opacity(0.12), in: Capsule())
+            } else {
+                Button(action: onOpenPaywall) {
+                    HStack(spacing: 6) {
+                        Image(systemName: subscriptionManager.remainingFreeAlarms > 0 ? "alarm" : "crown.fill")
+                            .font(.caption2)
+                            .foregroundStyle(
+                                subscriptionManager.remainingFreeAlarms > 0
+                                    ? AnyShapeStyle(.secondary)
+                                    : AnyShapeStyle(.orange)
+                            )
+                        Text(
+                            subscriptionManager.remainingFreeAlarms > 0
+                                ? "Bu ay \(subscriptionManager.remainingFreeAlarms)/\(SubscriptionManager.freeAlarmsPerMonth) ücretsiz alarm"
+                                : "Ücretsiz aylık hakkınız doldu • Pro'ya Geç"
+                        )
+                        .font(.caption.weight(.semibold))
                         .foregroundStyle(
                             subscriptionManager.remainingFreeAlarms > 0
                                 ? AnyShapeStyle(.secondary)
                                 : AnyShapeStyle(.orange)
                         )
-                    Text(
-                        subscriptionManager.remainingFreeAlarms > 0
-                            ? "Bu ay \(subscriptionManager.remainingFreeAlarms)/\(SubscriptionManager.freeAlarmsPerMonth) ücretsiz alarm"
-                            : "Ücretsiz aylık hakkınız doldu • Pro'ya Geç"
+                        Spacer(minLength: 0)
+                        Image(systemName: "chevron.right")
+                            .font(.caption2.weight(.semibold))
+                            .foregroundStyle(.secondary)
+                    }
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 6)
+                    .background(
+                        (subscriptionManager.remainingFreeAlarms > 0 ? Color.primary.opacity(0.05) : Color.orange.opacity(0.14)),
+                        in: Capsule()
                     )
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(
-                        subscriptionManager.remainingFreeAlarms > 0
-                            ? AnyShapeStyle(.secondary)
-                            : AnyShapeStyle(.orange)
-                    )
-                    Spacer(minLength: 0)
-                    Image(systemName: "chevron.right")
-                        .font(.caption2.weight(.semibold))
-                        .foregroundStyle(.secondary)
                 }
-                .padding(.horizontal, 10)
-                .padding(.vertical, 6)
-                .background(
-                    (subscriptionManager.remainingFreeAlarms > 0 ? Color.primary.opacity(0.05) : Color.orange.opacity(0.14)),
-                    in: Capsule()
-                )
+                .buttonStyle(.plain)
             }
-            .buttonStyle(.plain)
         }
     }
 

@@ -24,6 +24,7 @@ struct ContentView: View {
     @State private var isSettingsPresented = false
     @State private var isPaywallPresented = false
     @State private var isSaveFavoritePresented = false
+    @State private var pendingPaywallAfterSearchDismiss = false
 
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Environment(\.scenePhase) private var scenePhase
@@ -55,7 +56,9 @@ struct ContentView: View {
                             showInsideCircleAlert = true
                         },
                         onOpenPaywall: {
-                            isPaywallPresented = true
+                            if SubscriptionManager.isMonetizationEnabled {
+                                isPaywallPresented = true
+                            }
                         },
                         onSaveFavorite: {
                             if subscriptionManager.canAddFavorite(currentCount: favoritesStore.stops.count) {
@@ -94,11 +97,40 @@ struct ContentView: View {
         }
         .sheet(isPresented: $isSearchActive, onDismiss: {
             searchManager.clear()
-        }) {
-            PlaceSearchSheet(searchManager: searchManager) { coordinate, title, subtitle in
-                alarmManager.selectLocation(coordinate, title: title, subtitle: subtitle)
-                centerCamera(on: coordinate, spanMeters: max(alarmManager.radius * 3.2, 1800))
+            if pendingPaywallAfterSearchDismiss {
+                pendingPaywallAfterSearchDismiss = false
+                isPaywallPresented = true
             }
+        }) {
+            PlaceSearchSheet(
+                searchManager: searchManager,
+                favoritesStore: favoritesStore,
+                onSelect: { coordinate, title, subtitle in
+                    alarmManager.selectLocation(coordinate, title: title, subtitle: subtitle)
+                    centerCamera(on: coordinate, spanMeters: max(alarmManager.radius * 3.2, 1800))
+                },
+                onSelectFavorite: { stop in
+                    alarmManager.selectFavorite(stop)
+                    centerCamera(on: stop.coordinate, spanMeters: max(stop.radius * 3.2, 1800))
+                },
+                onSaveAsFavorite: { coordinate, title, subtitle in
+                    if let existing = favoritesStore.matchingStop(near: coordinate) {
+                        favoritesStore.remove(id: existing.id)
+                    } else if subscriptionManager.canAddFavorite(currentCount: favoritesStore.stops.count) {
+                        let newStop = FavoriteStop(
+                            name: title,
+                            subtitle: subtitle,
+                            coordinate: coordinate,
+                            radius: alarmManager.radius,
+                            iconName: FavoriteStopIcon.transit.rawValue
+                        )
+                        favoritesStore.add(newStop)
+                    } else {
+                        pendingPaywallAfterSearchDismiss = true
+                        isSearchActive = false
+                    }
+                }
+            )
         }
         .sheet(isPresented: $isSettingsPresented) {
             SettingsView(

@@ -25,7 +25,9 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             Form {
-                subscriptionSection
+                if SubscriptionManager.isMonetizationEnabled {
+                    subscriptionSection
+                }
                 appearanceSection
                 alarmSoundSection
                 preAlertSection
@@ -151,7 +153,7 @@ struct SettingsView: View {
                             Text("Promosyon Kodu Kullan")
                                 .font(.body)
                                 .foregroundStyle(.primary)
-                            Text("Davet veya kampanya kodunuzla ücretsiz Pro aktif edin.")
+                            Text("Davet veya kampanya kodunuzu girin.")
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
                         }
@@ -237,7 +239,11 @@ struct SettingsView: View {
         } header: {
             Text("Alarm Sesi")
         } footer: {
-            Text("Tüm alarm sesleri ücretsizdir. Seçtiğiniz sese dokunarak hemen dinleyebilirsiniz.")
+            Text(
+                SubscriptionManager.isMonetizationEnabled
+                    ? "Tüm alarm sesleri ücretsizdir. Seçtiğiniz sese dokunarak hemen dinleyebilirsiniz."
+                    : "Seçtiğiniz sese dokunarak hemen dinleyebilirsiniz."
+            )
         }
     }
 
@@ -298,25 +304,27 @@ struct SettingsView: View {
             Button("Kullanım Koşulları") {
                 activeLegalDoc = .terms
             }
-            if let eulaURL = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/") {
-                Link("Apple Standart EULA", destination: eulaURL)
-            }
-            Button {
-                Task {
-                    await subscriptionManager.restorePurchases()
-                    showRestoreResultAlert = true
+            if SubscriptionManager.isMonetizationEnabled {
+                if let eulaURL = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/") {
+                    Link("Apple Standart EULA", destination: eulaURL)
                 }
-            } label: {
-                HStack {
-                    Text("Satın Almaları Geri Yükle")
-                    Spacer()
-                    if subscriptionManager.isPurchasing {
-                        ProgressView()
-                            .controlSize(.small)
+                Button {
+                    Task {
+                        await subscriptionManager.restorePurchases()
+                        showRestoreResultAlert = true
+                    }
+                } label: {
+                    HStack {
+                        Text("Satın Almaları Geri Yükle")
+                        Spacer()
+                        if subscriptionManager.isPurchasing {
+                            ProgressView()
+                                .controlSize(.small)
+                        }
                     }
                 }
+                .disabled(subscriptionManager.isPurchasing)
             }
-            .disabled(subscriptionManager.isPurchasing)
         } header: {
             Text("Gizlilik ve Koşullar")
         } footer: {
@@ -327,15 +335,17 @@ struct SettingsView: View {
     #if DEBUG
     private var debugSection: some View {
         Section("Test Araçları (DEBUG)") {
-            Toggle(
-                "Pro Modu Simüle Et",
-                isOn: Binding(
-                    get: { subscriptionManager.hasProAccess },
-                    set: { subscriptionManager.debugSetPro($0) }
+            if SubscriptionManager.isMonetizationEnabled {
+                Toggle(
+                    "Pro Modu Simüle Et",
+                    isOn: Binding(
+                        get: { subscriptionManager.hasProAccess },
+                        set: { subscriptionManager.debugSetPro($0) }
+                    )
                 )
-            )
-            Button("Aylık Ücretsiz Hakkı Sıfırla (1/1)") {
-                subscriptionManager.debugResetMonthlyQuota()
+                Button("Aylık Ücretsiz Hakkı Sıfırla (1/1)") {
+                    subscriptionManager.debugResetMonthlyQuota()
+                }
             }
             Button("Karşılama Ekranını Tekrar Göster") {
                 settings.hasCompletedOnboarding = false

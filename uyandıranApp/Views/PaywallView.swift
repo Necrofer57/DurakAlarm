@@ -319,7 +319,7 @@ enum LegalDocumentType: String, Identifiable {
     var sections: [(heading: String, body: String)] {
         switch self {
         case .privacy:
-            return [
+            var items: [(heading: String, body: String)] = [
                 (
                     "Konum Verileriniz Cihazınızda Kalır",
                     "DurakAlarm hiçbir sunucuya, veritabanına veya üçüncü taraf analiz servisine bağlanmaz. Ön planda ve arka planda alınan konum bilgileriniz ile kayıtlı favori duraklarınız yalnızca kendi cihazınızda işlenir ve yerel olarak saklanır."
@@ -327,23 +327,33 @@ enum LegalDocumentType: String, Identifiable {
                 (
                     "Harita ve Adres Arama",
                     "Harita görüntüsü ve durak/adres aramaları Apple'ın yerleşik MapKit servisi üzerinden doğrudan cihazınızdan gerçekleştirilir."
-                ),
-                (
-                    "Abonelik ve Aylık Kullanım",
-                    "Ödeme işlemleri Apple App Store (StoreKit 2) güvencesiyle yapılır. Aylık ücretsiz hak sayacı yalnızca cihazınızın güvenli Keychain alanında tutulur."
                 )
             ]
+            if SubscriptionManager.isMonetizationEnabled {
+                items.append(
+                    (
+                        "Abonelik ve Aylık Kullanım",
+                        "Ödeme işlemleri Apple App Store (StoreKit 2) güvencesiyle yapılır. Aylık ücretsiz hak sayacı yalnızca cihazınızın güvenli Keychain alanında tutulur."
+                    )
+                )
+            }
+            return items
         case .terms:
-            return [
+            var items: [(heading: String, body: String)] = [
                 (
                     "Kullanım Amacı",
                     "DurakAlarm toplu taşıma yolculuklarında varış noktanıza yaklaştığınızda sizi uyandırmak için geliştirilmiştir. GPS sinyali tünel, metro veya düşük pil modunda kesintiye uğrayabileceğinden kritik durumlarda ek önlem almanız önerilir."
-                ),
-                (
-                    "Abonelik Yenileme",
-                    "Aylık ve Yıllık Pro abonelikleri, dönem bitiminden en az 24 saat önce iptal edilmediği sürece Apple ID hesabınız üzerinden otomatik yenilenir. Aboneliklerinizi iPhone Ayarlar > Apple Hesabı > Abonelikler bölümünden yönetebilirsiniz."
                 )
             ]
+            if SubscriptionManager.isMonetizationEnabled {
+                items.append(
+                    (
+                        "Abonelik Yenileme",
+                        "Aylık ve Yıllık Pro abonelikleri, dönem bitiminden en az 24 saat önce iptal edilmediği sürece Apple ID hesabınız üzerinden otomatik yenilenir. Aboneliklerinizi iPhone Ayarlar > Apple Hesabı > Abonelikler bölümünden yönetebilirsiniz."
+                    )
+                )
+            }
+            return items
         }
     }
 }
@@ -374,7 +384,7 @@ struct LegalInfoView: View {
                         )
                     }
 
-                    if document == .terms,
+                    if SubscriptionManager.isMonetizationEnabled && document == .terms,
                        let eulaURL = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/") {
                         Link(destination: eulaURL) {
                             HStack {

@@ -141,6 +141,9 @@ private enum MonthlyQuotaKeychain {
 /// Manages StoreKit 2 entitlements, purchases, and the monthly free alarm quota.
 @Observable
 final class SubscriptionManager {
+    /// Master toggle for paid Pro subscriptions and limits.
+    /// Flip to `true` when ready to enable StoreKit 2 paywalls and quotas.
+    nonisolated static let isMonetizationEnabled = false
     static let freeAlarmsPerMonth = 1
 
     private static var isRunningInPreviews: Bool {
@@ -169,6 +172,7 @@ final class SubscriptionManager {
     @ObservationIgnored private var hasStarted = false
 
     var hasProAccess: Bool {
+        guard Self.isMonetizationEnabled else { return true }
         #if DEBUG
         return debugProOverride ?? isPro
         #else
@@ -190,7 +194,7 @@ final class SubscriptionManager {
     }
 
     init() {
-        if !Self.isRunningInPreviews {
+        if Self.isMonetizationEnabled && !Self.isRunningInPreviews {
             freeAlarmsUsedThisMonth = MonthlyQuotaKeychain.readCount()
         }
     }
@@ -201,7 +205,7 @@ final class SubscriptionManager {
 
     /// Starts StoreKit 2 transaction observation, refreshes entitlements, and loads products.
     func start() {
-        guard !hasStarted, !Self.isRunningInPreviews else { return }
+        guard Self.isMonetizationEnabled, !hasStarted, !Self.isRunningInPreviews else { return }
         hasStarted = true
 
         freeAlarmsUsedThisMonth = MonthlyQuotaKeychain.readCount()
@@ -224,7 +228,7 @@ final class SubscriptionManager {
 
     /// Loads StoreKit 2 product metadata and intro offer eligibility for Pro plans.
     func loadProducts() async {
-        guard !Self.isRunningInPreviews else { return }
+        guard Self.isMonetizationEnabled, !Self.isRunningInPreviews else { return }
         productLoadError = nil
         isLoadingProducts = true
         defer { isLoadingProducts = false }
@@ -419,6 +423,12 @@ final class SubscriptionManager {
             }
             return nil
         case .failure(let error):
+            if let storeKitError = error as? StoreKitError, case .userCancelled = storeKitError {
+                return nil
+            }
+            if error is CancellationError {
+                return nil
+            }
             let message = "Promosyon kodu kullanılamadı: \(error.localizedDescription)"
             statusMessage = message
             return message
@@ -450,7 +460,7 @@ final class SubscriptionManager {
 
     /// Consumes 1 free monthly alarm in Keychain when a free user completes an alarm trip.
     func recordCompletedFreeAlarm() {
-        guard !hasProAccess else { return }
+        guard Self.isMonetizationEnabled, !hasProAccess else { return }
         let current = MonthlyQuotaKeychain.readCount()
         let updated = current + 1
         MonthlyQuotaKeychain.writeCount(updated)

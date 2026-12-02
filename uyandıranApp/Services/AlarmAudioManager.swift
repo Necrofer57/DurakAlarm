@@ -13,13 +13,14 @@ final class AlarmAudioManager {
     )
     nonisolated private static let wavCacheLock = NSLock()
     nonisolated(unsafe) private static var wavCache: [AlarmSoundOption: Data] = [:]
+    nonisolated(unsafe) private static var volumeObservation: NSKeyValueObservation?
 
     private var audioPlayer: AVAudioPlayer?
     private var vibrationTimer: Timer?
     private var previewStopTask: Task<Void, Never>?
     private var playbackToken: UInt64 = 0
     private var isSessionActive = false
-    private var volumeObservation: NSKeyValueObservation?
+    private var volumeObserverToken: UInt64 = 0
     private var onVolumeChange: (@MainActor (Float) -> Void)?
     private let feedbackGenerator = UINotificationFeedbackGenerator()
 
@@ -108,23 +109,32 @@ final class AlarmAudioManager {
         }
     }
 
-    /// Observes system media output volume changes and forwards updates on `MainActor`.
+    /// Observes system media output volume changes off the main thread and forwards updates on `MainActor`.
     func startObservingOutputVolume(onChange: @escaping @MainActor (Float) -> Void) {
-        stopObservingOutputVolume()
+        volumeObserverToken &+= 1
+        let token = volumeObserverToken
         onVolumeChange = onChange
-        volumeObservation = AVAudioSession.sharedInstance().observe(\.outputVolume, options: [.initial, .new]) { [weak self] session, change in
-            let volume = change.newValue ?? session.outputVolume
-            Task { @MainActor [weak self] in
-                self?.onVolumeChange?(volume)
+
+        Self.audioSessionQueue.async { [weak self] in
+            Self.volumeObservation?.invalidate()
+            Self.volumeObservation = AVAudioSession.sharedInstance().observe(\.outputVolume, options: [.initial, .new]) { session, change in
+                let volume = change.newValue ?? session.outputVolume
+                Task { @MainActor [weak self] in
+                    guard let self, self.volumeObserverToken == token else { return }
+                    self.onVolumeChange?(volume)
+                }
             }
         }
     }
 
     /// Stops observing system media output volume changes.
     func stopObservingOutputVolume() {
-        volumeObservation?.invalidate()
-        volumeObservation = nil
+        volumeObserverToken &+= 1
         onVolumeChange = nil
+        Self.audioSessionQueue.async {
+            Self.volumeObservation?.invalidate()
+            Self.volumeObservation = nil
+        }
     }
 
     /// Reads the current system media output volume off the main thread.
