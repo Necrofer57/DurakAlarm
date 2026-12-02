@@ -12,20 +12,20 @@
     ],
   },
   "files": [
-    { "kind": "folder", "path": "uyandıranApp", "target-membership": [ "uyandıranApp" ] },
+    { "kind": "folder", "path": "DurakAlarm", "target-membership": [ "DurakAlarm" ] },
     {
       "kind": "group",
       "name": "Products",
       "children": [
-        { "path": "<PRODUCTS>/uyandıranApp.app", "id": "000000000000000000000120", "type": "wrapper.application", "index": false },
+        { "path": "<PRODUCTS>/DurakAlarm.app", "id": "000000000000000000000120", "type": "wrapper.application", "index": false },
       ],
     },
   ],
   "targets": [
     {
-      "name": "uyandıranApp",
+      "name": "DurakAlarm",
       "id": "000000000000000100000000",
-      "product": "Products/uyandıranApp.app",
+      "product": "Products/DurakAlarm.app",
       "product-type": "application",
       "build-phases": [
         "compile-sources",

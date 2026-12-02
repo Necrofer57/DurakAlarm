@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="uyand%C4%B1ranApp/Assets.xcassets/AppIcon.appiconset/AppIcon.png" alt="DurakAlarm App Icon" width="104" style="border-radius: 22px;" />
+  <img src="DurakAlarm/Assets.xcassets/AppIcon.appiconset/AppIcon.png" alt="DurakAlarm App Icon" width="104" style="border-radius: 22px;" />
   <h1>DurakAlarm</h1>
   <p><strong>Toplu taşımada uyurken durağınızı kaçırmamanız için %100 cihaz içi çalışan iOS konum alarmı.</strong></p>
   <p><em>A privacy-first iOS transit wake-up alarm built with SwiftUI, MapKit, CoreLocation, and AlarmKit.</em></p>
@@ -46,8 +46,8 @@
 │   ├── privacy.html
 │   ├── support.html
 │   └── terms.html
-└── uyandıranApp/
-    ├── MyApp.swift                 # Uygulama giriş noktası
+└── DurakAlarm/
+    ├── DurakAlarmApp.swift         # Uygulama giriş noktası
     ├── ContentView.swift           # Ana harita görünümü ve durum yönetimi
     ├── PrivacyInfo.xcprivacy       # Apple gizlilik manifesti (UserDefaults CA92.1)
     ├── Models/
@@ -74,7 +74,7 @@
 
 ## Kurulum ve Geliştirme
 
-1. Depoyu klonlayın ve `uyandıranApp.xcodeproj` dosyasını **Xcode** (iOS 17.0+ SDK) ile açın.
+1. Depoyu klonlayın ve `DurakAlarm.xcodeproj` dosyasını **Xcode** (iOS 17.0+ SDK) ile açın.
 2. **Signing & Capabilities** sekmesinden kendi **Team** hesabınızı seçin.
 3. iPhone veya iOS Simülatör hedefinde **Run (`⌘R`)** ile çalıştırın.
 4. Simülatörde yolculuk simülasyonu yapmak için **Features → Location** (veya Xcode alt çubuğundaki *Simulate Location*) menüsünü kullanabilirsiniz.
@@ -83,7 +83,7 @@
 
 ## Gizlilik ve Güvenlik
 
-- **Sıfır Veri Toplama:** Konum verileri ve favori duraklar yalnızca cihaz içinde işlenir/saklanır; [PrivacyInfo.xcprivacy](uyand%C4%B1ranApp/PrivacyInfo.xcprivacy) dosyasında yalnızca `UserDefaults` (`CA92.1`) beyan edilmiştir.
+- **Sıfır Veri Toplama:** Konum verileri ve favori duraklar yalnızca cihaz içinde işlenir/saklanır; [PrivacyInfo.xcprivacy](DurakAlarm/PrivacyInfo.xcprivacy) dosyasında yalnızca `UserDefaults` (`CA92.1`) beyan edilmiştir.
 - **Statik Güvenlik Taraması:** `vbsec 0.8.0` güvenlik denetiminden **PASS** (`0 CRITICAL`, `0 HIGH`, `0 MEDIUM`, `0 LOW`) sonucuyla geçmiştir.
 
 ---

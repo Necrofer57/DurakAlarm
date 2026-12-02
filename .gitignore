@@ -1,6 +1,6 @@
 .DS_Store
 vbsec-reports/
-uyandıranApp.xcodeproj/xcshareddata/xcodecloud/
+*.xcodeproj/xcshareddata/xcodecloud/
 DerivedData/
 build/
 *.xcuserdata

@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct MyApp: App {
+struct DurakAlarmApp: App {
     @State private var settings: AppSettings
     @State private var subscriptionManager: SubscriptionManager
     @State private var favoritesStore: FavoriteStopsStore
