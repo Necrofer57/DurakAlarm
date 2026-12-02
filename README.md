@@ -9,7 +9,7 @@
     <img src="https://img.shields.io/badge/SwiftUI-Observation-F05138?style=flat-square&logo=swift&logoColor=white" alt="SwiftUI" />
     <img src="https://img.shields.io/badge/Privacy-100%25%20On--Device-2ea44f?style=flat-square" alt="Privacy: 100% On-Device" />
     <img src="https://img.shields.io/badge/vbsec-PASS-2ea44f?style=flat-square" alt="vbsec: PASS" />
-    <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" alt="License: MIT" /></a>
+    <a href="./LICENSE"><img src="https://img.shields.io/badge/License-All%20Rights%20Reserved-4b5563?style=flat-square" alt="All Rights Reserved" /></a>
   </p>
 </div>
 
@@ -96,5 +96,5 @@
 
 ## Lisans ve İletişim
 
-- **Lisans:** [MIT License](./LICENSE)
+- **Lisans:** [Tüm Hakları Saklıdır (All Rights Reserved)](./LICENSE)
 - **Geliştirici:** Ahmet Efe Sezgin — [sezgin45efe@gmail.com](mailto:sezgin45efe@gmail.com)
